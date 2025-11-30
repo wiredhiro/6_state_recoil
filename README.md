@@ -1,46 +1,76 @@
-# Getting Started with Create React App
+# Recoil Counter App
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Recoilを使用したシンプルなカウンターアプリケーションです。
 
-## Available Scripts
+## 概要
 
-In the project directory, you can run:
+このアプリは、Reactの状態管理ライブラリ「Recoil」の基本的な使い方を学ぶためのサンプルです。
 
-### `npm start`
+## 機能
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+- カウンターの値を +1 する
+- カウンターの値を -1 する
+- カウンターの値を +5 する
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+## ファイル構成
 
-### `npm test`
+```
+src/
+├── App.tsx          # RecoilRootでアプリをラップ
+├── Counter.tsx      # カウンターUIコンポーネント
+├── counterState.ts  # Recoil atomの定義
+└── index.tsx        # エントリーポイント
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## 技術スタック
 
-### `npm run build`
+- React
+- TypeScript
+- Recoil
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Recoilの主要概念
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### Atom
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+状態の最小単位です。`counterState.ts`で定義しています。
 
-### `npm run eject`
+```typescript
+import { atom } from 'recoil';
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+export const counterState = atom<number>({
+  key: 'counterState',  // ユニークなキー
+  default: 0,           // 初期値
+});
+```
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+### useRecoilState
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+atomの読み書きを行うフックです。`useState`と同じ感覚で使えます。
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+```typescript
+const [count, setCount] = useRecoilState(counterState);
+```
 
-## Learn More
+### RecoilRoot
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+Recoilを使用するコンポーネントをラップする必要があります。
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+```tsx
+<RecoilRoot>
+  <Counter />
+</RecoilRoot>
+```
+
+## セットアップ
+
+```bash
+# 依存関係のインストール
+npm install
+
+# 開発サーバーの起動
+npm start
+```
+
+## 参考リンク
+
+- [Recoil 公式ドキュメント](https://recoiljs.org/)
